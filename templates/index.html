@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾途 · 旅行地图</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 40 40" width="38"><path fill="#087965" d="M20 39C14 31 4 24 4 16a16 16 0 1 1 32 0c0 8-10 15-16 23"/><path d="M12 23l4-12 5 10 6-9" stroke="white" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="27" cy="11" r="3.5" fill="#ffcc70"/></svg>拾途</div>
+  <form id="search"><input aria-label="搜索城市和旅行需求" id="query" maxlength="300" placeholder="想去哪儿？试试「深圳看海，想避开人群」"><button class="primary" id="go">探索</button></form>
+  <nav><button data-do="source" title="导入旅行资料"><i data-i="import"></i><span>导入</span></button>
+  <button data-do="lab" title="人工评测"><i data-i="lab"></i><span>评测</span></button>
+  <button data-do="config" title="连接设置"><i data-i="settings"></i><em id="lights"></em></button></nav>
+</header>
+<main><section id="map" aria-label="地点与路线">
+  <div id="real"></div><div id="mock"><div id="layer"></div><div id="pins"></div></div>
+  <div id="maptop"><button data-do="fit"><i data-i="pin"></i><b id="city">深圳</b><small id="kind">示意地图</small></button>
+  <button data-do="tilt" id="tilt">3D</button></div>
+  <div id="tip"></div><div id="popup" hidden></div>
+  <div id="zoom"><button data-do="fit" title="显示全部"><i data-i="fit"></i></button><button data-do="plus" title="放大">＋</button><button data-do="minus" title="缩小">−</button></div>
+  <div class="toolbar"><button data-do="browse" class="on"><i data-i="hand"></i>浏览</button><button data-do="annotate"><i data-i="message"></i>批注<kbd>C</kbd></button><span></span><button data-do="notes" title="批注记录"><i data-i="list"></i><b id="ncount">0</b></button></div>
+  <div id="watermark">示例路线 · 非导航依据</div>
+</section>
+<aside><div class="tabs"><button data-do="trip" class="active">我的行程</button><button data-do="results">探索地点</button><button data-do="notes">批注记录</button></div><div id="panel"></div><div id="foot"></div></aside></main>
+<dialog id="modal"><div id="inside"></div></dialog><div id="toast" role="status"></div>
+<script src="data.js"></script><script src="map.js"></script><script src="app.js"></script><script src="tools.js"></script><script src="score.js"></script><script src="lab.js"></script></body></html>
